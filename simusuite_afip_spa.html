@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>SimuSuite — AFIP Simulada</title>
+<link rel="icon" href="data:image/png;base64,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">
+<style>
+:root{
+  --bg:#0b1e3a;
+  --bg-2:#0e274a;
+  --surface:#ffffff;
+  --surface-2:#f5f7fb;
+  --accent:#1d6aff;
+  --accent-2:#0ea5e9;
+  --text:#0b1220;
+  --muted:#6b7280;
+  --ok:#16a34a;
+  --warn:#d97706;
+  --err:#dc2626;
+  --radius:14px;
+  --shadow:0 10px 30px rgba(2,12,27,.14);
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0; font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,"Helvetica Neue",Arial,"Noto Sans","Apple Color Emoji","Segoe UI Emoji";
+  color:var(--text); background:var(--surface-2);
+}
+header.appbar{
+  position:sticky; top:0; z-index:50; background:linear-gradient(180deg,var(--bg) 0%,var(--bg-2) 100%); color:#fff;
+  box-shadow:var(--shadow);
+}
+.appwrap{display:grid; grid-template-columns: 280px 1fr; gap:16px; padding:16px; max-width:1400px; margin:0 auto}
+.brand{display:flex; align-items:center; gap:14px; padding:16px}
+.brand img{height:32px; width:auto}
+.brand .title{font-weight:700; letter-spacing:.3px}
+nav.sidebar{background:#fff; border-radius:var(--radius); box-shadow:var(--shadow); padding:12px; height:calc(100vh - 120px); position:sticky; top:88px; overflow:auto}
+main.content{min-height:60vh}
+.card{
+  background:#fff; border-radius:var(--radius); box-shadow:var(--shadow); padding:18px; margin-bottom:16px;
+}
+.topbar{
+  display:flex; align-items:center; justify-content:space-between; gap:14px; padding:12px 16px;
+}
+.search{flex:1; display:flex; align-items:center; gap:10px; background:#fff; border-radius:999px; padding:8px 12px; box-shadow:var(--shadow)}
+.search input{border:none; outline:none; font-size:14px; width:100%}
+.breadcrumb{color:#cbd5e1; padding:0 16px 16px}
+.breadcrumb a{color:#e2e8f0; text-decoration:none}
+.breadcrumb span{opacity:.8}
+ul.menu{list-style:none; margin:0; padding:0}
+ul.menu > li{margin:2px 0}
+.btn{
+  display:inline-flex; align-items:center; gap:8px; padding:8px 12px; border-radius:10px; border:1px solid #e5e7eb; background:#fff;
+  cursor:pointer; text-decoration:none; color:var(--text);
+}
+.btn:hover{background:#f3f4f6}
+.menu .group > button{
+  width:100%; justify-content:flex-start; font-weight:600; background:#f8fafc; border:none; padding:10px 12px;
+}
+.menu .group.open > button{background:#eef2ff; color:#1e40af}
+.menu .sub{padding-left:10px; margin-top:6px}
+.menu .sub a{display:block; padding:8px 10px; border-radius:8px; color:#111827; text-decoration:none}
+.menu .sub a.active, .menu .sub a:hover{background:#e5e7eb}
+.route h1{margin:.2rem 0 1rem; font-size:1.7rem}
+.route p{line-height:1.6}
+.kbd{padding:2px 6px; border:1px solid #cbd5e1; border-bottom-width:2px; border-radius:6px; background:#f8fafc}
+.table{width:100%; border-collapse:collapse; font-size:.95rem}
+.table th,.table td{padding:10px 8px; border-bottom:1px solid #e5e7eb; text-align:left}
+.badge{display:inline-block; padding:2px 8px; border-radius:999px; font-size:.75rem}
+.badge.must{background:#eef2ff; color:#3730a3}
+.badge.should{background:#ecfeff; color:#155e75}
+.badge.could{background:#ecfccb; color:#3f6212}
+.code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:.9rem; background:#0f172a; color:#e2e8f0; padding:10px; border-radius:10px; overflow:auto}
+footer{padding:24px; text-align:center; color:#64748b}
+.hero{
+  display:flex; align-items:center; gap:14px; padding:12px 16px; color:#e2e8f0;
+}
+.link{color:var(--accent); text-decoration:none}
+.link:hover{text-decoration:underline}
+/* Forms */
+.form{display:grid; gap:12px; max-width:720px}
+.form label{font-weight:600}
+.form input,.form select,.form textarea{
+  width:100%; padding:10px 12px; border:1px solid #e5e7eb; border-radius:10px; outline:none;
+}
+.form button.primary{background:var(--accent); color:#fff; border:none; padding:10px 14px; border-radius:10px; cursor:pointer}
+.form button.secondary{background:#f3f4f6; border:1px solid #e5e7eb}
+.alert{padding:10px 12px; border-radius:10px; background:#f1f5f9; border:1px solid #e2e8f0}
+.alert.ok{background:#e6f9ee; border-color:#a7f3d0; color:#065f46}
+.alert.err{background:#fee2e2; border-color:#fecaca; color:#991b1b}
+small.muted{color:var(--muted)}
+.hidden{display:none}
+</style>
+</head>
+<body>
+  <header class="appbar">
+    <div class="hero">
+      <img alt="Logo" src="data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" fill="none" stroke="#bcd8ff" stroke-width="2"/></svg>" style="height:28px">
+      <div class="title">SimuSuite — AFIP Simulada <span class="badge must">SIMULADOR EDUCATIVO</span></div>
+    </div>
+    <div class="topbar">
+      <div class="search"><span>🔎</span><input id="q" placeholder="Buscar secciones, ej. monotributo / constancia / VEP"/></div>
+      <div class="breadcrumb"></div>
+    </div>
+  </header>
+
+  <div class="appwrap">
+    <nav class="sidebar"></nav>
+    <main class="content">
+      <!-- route content goes here -->
+    </main>
+  </div>
+
+  <footer>
+    <small>Esta app replica la navegabilidad pública de ARCA/AFIP a modo educativo. No genera trámites reales.</small>
+  </footer>
+
+  <script>
+  const ASSET_MANIFEST = {
+  "badge-educativo.svg": "badge-educativo.svg",
+  "credit-card.svg": "credit-card.svg",
+  "empty-dfe.svg": "empty-dfe.svg",
+  "empty-invoices.svg": "empty-invoices.svg",
+  "empty-vep.svg": "empty-vep.svg",
+  "file-text.svg": "file-text.svg",
+  "home.svg": "home.svg",
+  "inbox.svg": "inbox.svg",
+  "menu.svg": "menu.svg",
+  "moon.svg": "moon.svg",
+  "safari-pinned-tab.svg": "safari-pinned-tab.svg",
+  "shield-key.svg": "shield-key.svg",
+  "apple-touch-icon.png": "apple-touch-icon.png",
+  "favicon-16.png": "favicon-16.png",
+  "favicon-32.png": "favicon-32.png",
+  "icon-192.png": "icon-192.png",
+  "icon-512.png": "icon-512.png",
+  "noise-64.png": "noise-64.png",
+  "watermark-tile.png": "watermark-tile.png"
+};
+  </script>
+  <script>
+  
+const ROUTES = [{"path": "/", "title": "Inicio", "section": "Inicio", "breadcrumb": ["Inicio"], "level": 0, "type": "home"}, {"path": "/institucional", "title": "Institucional", "section": "Institucional", "breadcrumb": ["Inicio", "Institucional"], "level": 0, "type": "page"}, {"path": "/autoridades", "title": "Autoridades y estructura", "section": "Institucional", "breadcrumb": ["Institucional", "Autoridades"], "level": 1, "type": "page"}, {"path": "/transparencia", "title": "Transparencia", "section": "Institucional", "breadcrumb": ["Institucional", "Transparencia"], "level": 1, "type": "page"}, {"path": "/derechos-obligaciones", "title": "Tus derechos y obligaciones", "section": "Institucional", "breadcrumb": ["Institucional", "Derechos del contribuyente"], "level": 1, "type": "page"}, {"path": "/denuncias", "title": "Denuncias", "section": "Institucional", "breadcrumb": ["Institucional", "Denuncias"], "level": 1, "type": "form_denuncias"}, {"path": "/contactos", "title": "Contactos", "section": "Institucional", "breadcrumb": ["Institucional", "Contactos"], "level": 1, "type": "page"}, {"path": "/inscripcion/personas-humanas", "title": "Futuros contribuyentes (Personas humanas)", "section": "Contribuyentes", "breadcrumb": ["Contribuyentes", "Inscripción", "Personas humanas"], "level": 1, "type": "page"}, {"path": "/inscripcion/personas-juridicas", "title": "Inscripción – Personas jurídicas", "section": "Contribuyentes", "breadcrumb": ["Contribuyentes", "Inscripción", "Personas jurídicas"], "level": 2, "type": "page"}, {"path": "/monotributo", "title": "Monotributo (Portal público)", "section": "Monotributo", "breadcrumb": ["Contribuyentes", "Monotributo"], "level": 1, "type": "page"}, {"path": "/monotributo/ayuda/inicio", "title": "Inscripción (nuevo contribuyente)", "section": "Monotributo", "breadcrumb": ["Monotributo", "Inscripción"], "level": 2, "type": "page"}, {"path": "/monotributo/ayuda/procedimiento", "title": "Alta de Monotributo", "section": "Monotributo", "breadcrumb": ["Monotributo", "Alta de monotributo"], "level": 2, "type": "page"}, {"path": "/monotributo/ayuda/desarrollo-actividad", "title": "Después del alta", "section": "Monotributo", "breadcrumb": ["Monotributo", "Después del alta"], "level": 2, "type": "page"}, {"path": "/monotributo/ayuda/baja", "title": "Finalización de actividades", "section": "Monotributo", "breadcrumb": ["Monotributo", "Baja"], "level": 2, "type": "page"}, {"path": "/autonomos/inscripcion", "title": "Autónomos – Inscripción", "section": "Autónomos", "breadcrumb": ["Contribuyentes", "Autónomos", "Inscripción"], "level": 1, "type": "page"}, {"path": "/casasparticulares", "title": "Casas Particulares", "section": "Casas particulares", "breadcrumb": ["Contribuyentes", "Casas particulares"], "level": 1, "type": "page"}, {"path": "/casasparticulares/registro/alta-empleador", "title": "Alta de empleador", "section": "Casas particulares", "breadcrumb": ["Casas Particulares", "Alta empleador"], "level": 2, "type": "form_alta_empleador"}, {"path": "/empleadores", "title": "Empleadores – Simplificación registral", "section": "Empleadores", "breadcrumb": ["Contribuyentes", "Empleadores"], "level": 1, "type": "page"}, {"path": "/empleadores/ddjj931", "title": "DDJJ 931 (demo)", "section": "Empleadores", "breadcrumb": ["Empleadores", "DDJJ 931"], "level": 2, "type": "page"}, {"path": "/regimenGeneral", "title": "Régimen General (IVA, Ganancias…)", "section": "Régimen General", "breadcrumb": ["Contribuyentes", "Régimen General"], "level": 1, "type": "page"}, {"path": "/clavefiscal/obtener", "title": "Obtener Clave Fiscal (Nivel 3)", "section": "Clave Fiscal", "breadcrumb": ["Clave Fiscal", "Obtener"], "level": 1, "type": "page"}, {"path": "/clavefiscal/recuperar", "title": "Recuperar Clave Fiscal", "section": "Clave Fiscal", "breadcrumb": ["Clave Fiscal", "Recuperar"], "level": 1, "type": "page"}, {"path": "/clavefiscal/admin-relaciones", "title": "Administrador de Relaciones", "section": "Clave Fiscal", "breadcrumb": ["Clave Fiscal", "Administrador de relaciones"], "level": 1, "type": "page"}, {"path": "/sr", "title": "Sistema Registral", "section": "Servicios con Clave", "breadcrumb": ["Servicios con Clave", "Sistema Registral"], "level": 0, "type": "page"}, {"path": "/sr/registro/alta-impuesto", "title": "Alta de Impuesto (420/T)", "section": "Servicios con Clave", "breadcrumb": ["Sistema Registral", "Registro Tributario", "Alta de Impuesto"], "level": 1, "type": "form_alta_impuesto"}, {"path": "/sr/constancias/constancia-inscripcion", "title": "Constancia de Inscripción (F.460/F)", "section": "Servicios con Clave", "breadcrumb": ["Sistema Registral", "Constancias"], "level": 1, "type": "action_constancia"}, {"path": "/portaliva", "title": "Portal IVA – IVA listo", "section": "Portal IVA", "breadcrumb": ["Portal IVA", "IVA listo"], "level": 0, "type": "page"}, {"path": "/ganancias", "title": "Ganancias Web (Personas Humanas)", "section": "Ganancias", "breadcrumb": ["Ganancias y B. Personales", "Ganancias Web"], "level": 0, "type": "page"}, {"path": "/sicore", "title": "SICORE (Retenciones/Percepciones)", "section": "Retenciones", "breadcrumb": ["Retenciones/Percepciones", "SICORE"], "level": 1, "type": "page"}, {"path": "/facturacion/puntos-venta", "title": "Habilitar Puntos de Venta", "section": "Facturación", "breadcrumb": ["Facturación Electrónica", "Habilitar P.V."], "level": 1, "type": "form_pv"}, {"path": "/facturacion/emitir", "title": "Comprobantes en Línea (Emitir)", "section": "Facturación", "breadcrumb": ["Facturación Electrónica", "Emitir comprobante"], "level": 1, "type": "form_emitir"}, {"path": "/pagos/vep", "title": "Presentación DDJJ y Pagos (VEP)", "section": "Pagos", "breadcrumb": ["Pagos", "Generar VEP"], "level": 1, "type": "form_vep"}, {"path": "/presentaciones/nueva", "title": "Presentaciones Digitales – Nueva", "section": "Presentaciones", "breadcrumb": ["Presentaciones Digitales", "Nueva"], "level": 1, "type": "form_pd_nueva"}, {"path": "/presentaciones/consulta", "title": "Presentaciones Digitales – Seguimiento", "section": "Presentaciones", "breadcrumb": ["Presentaciones Digitales", "Consulta"], "level": 2, "type": "page"}, {"path": "/turnos", "title": "Turnos – Solicitar turno", "section": "Turnos", "breadcrumb": ["Turnos", "Solicitar"], "level": 0, "type": "form_turno"}, {"path": "/constancias/cuit", "title": "Constancia de CUIT (público)", "section": "Constancias", "breadcrumb": ["Constancias/Validaciones", "Constancia de CUIT"], "level": 0, "type": "form_cuit"}, {"path": "/constancias/const-inscripcion", "title": "Constancia de Inscripción (F.460)", "section": "Constancias", "breadcrumb": ["Constancias/Validaciones", "Constancia de Inscripción"], "level": 1, "type": "action_constancia"}, {"path": "/constancias/constatacion", "title": "Constatación de Comprobantes", "section": "Constancias", "breadcrumb": ["Constancias/Validaciones", "Constatación de Comprobantes"], "level": 0, "type": "form_constatar"}, {"path": "/guias/tema", "title": "Guías Paso a Paso – Por tema", "section": "Ayuda", "breadcrumb": ["Ayuda", "Guías por tema"], "level": 0, "type": "page"}, {"path": "/guias/perfil", "title": "Guías Paso a Paso – Por perfil", "section": "Ayuda", "breadcrumb": ["Ayuda", "Guías por perfil"], "level": 0, "type": "page"}, {"path": "/faqs", "title": "Preguntas frecuentes", "section": "Ayuda", "breadcrumb": ["Ayuda", "FAQs"], "level": 0, "type": "page"}];
+const MENU = [{"group": "Institucional", "items": [["/institucional", "Institucional"], ["/autoridades", "Autoridades y estructura"], ["/transparencia", "Transparencia"], ["/derechos-obligaciones", "Derechos del contribuyente"], ["/denuncias", "Denuncias"], ["/contactos", "Contactos"]]}, {"group": "Contribuyentes", "items": [["/inscripcion/personas-humanas", "Futuros contribuyentes (Personas humanas)"], ["/inscripcion/personas-juridicas", "Inscripción – Personas jurídicas"], ["/monotributo", "Monotributo (portal)"], ["/autonomos/inscripcion", "Autónomos – Inscripción"], ["/casasparticulares", "Casas particulares"], ["/empleadores", "Empleadores – Simplif. registral"], ["/regimenGeneral", "Régimen General"]]}, {"group": "Clave Fiscal", "items": [["/clavefiscal/obtener", "Obtener Clave Fiscal (Nivel 3)"], ["/clavefiscal/recuperar", "Recuperar Clave Fiscal"], ["/clavefiscal/admin-relaciones", "Administrador de relaciones"]]}, {"group": "Servicios con Clave", "items": [["/sr", "Sistema Registral (portal)"], ["/sr/registro/alta-impuesto", "Alta de Impuesto (420/T)"], ["/sr/constancias/constancia-inscripcion", "Constancia de Inscripción (F.460/F)"]]}, {"group": "Portal IVA", "items": [["/portaliva", "IVA listo / Libro IVA Digital"]]}, {"group": "Ganancias y B. Personales", "items": [["/ganancias", "Ganancias Web (PH)"]]}, {"group": "Retenciones/Percepciones", "items": [["/sicore", "SICORE"]]}, {"group": "Facturación Electrónica", "items": [["/facturacion/puntos-venta", "Habilitar Puntos de Venta"], ["/facturacion/emitir", "Emitir comprobante"]]}, {"group": "Pagos", "items": [["/pagos/vep", "Generar VEP"]]}, {"group": "Presentaciones Digitales", "items": [["/presentaciones/nueva", "Nueva presentación"], ["/presentaciones/consulta", "Seguimiento"]]}, {"group": "Turnos", "items": [["/turnos", "Solicitar turno"]]}, {"group": "Constancias/Validaciones", "items": [["/constancias/cuit", "Constancia de CUIT (público)"], ["/constancias/const-inscripcion", "Constancia de Inscripción (F.460)"], ["/constancias/constatacion", "Constatación de Comprobantes"]]}, {"group": "Ayuda", "items": [["/guias/tema", "Guías por tema"], ["/guias/perfil", "Guías por perfil"], ["/faqs", "Preguntas frecuentes"]]}];
+
+const $ = (sel, root=document) => root.querySelector(sel);
+const $$ = (sel, root=document) => Array.from(root.querySelectorAll(sel));
+
+const State = {
+  query: "",
+  menuOpen: new Set(),
+  pd: [], // presentaciones digitales (demo store)
+  facturas: [], // comprobantes emitidos (demo store)
+};
+
+function el(tag, attrs={}, ...children){
+  const node = document.createElement(tag);
+  for (const [k,v] of Object.entries(attrs)){
+    if (k === "class") node.className = v;
+    else if (k.startsWith("on") && typeof v === "function") node.addEventListener(k.slice(2), v);
+    else if (k === "html") node.innerHTML = v;
+    else node.setAttribute(k,v);
+  }
+  for (const ch of children){
+    if (typeof ch === "string") node.appendChild(document.createTextNode(ch));
+    else if (ch) node.appendChild(ch);
+  }
+  return node;
+}
+
+function buildSidebar(){
+  const nav = $("nav.sidebar");
+  nav.innerHTML = "";
+  const ul = el("ul", {class:"menu"});
+
+  MENU.forEach(group => {
+    const g = el("li", {class:"group"});
+    const isOpen = State.menuOpen.has(group.group);
+    g.classList.toggle("open", isOpen);
+    const btn = el("button", {class:"btn", onclick: () => {
+      if (State.menuOpen.has(group.group)) State.menuOpen.delete(group.group);
+      else State.menuOpen.add(group.group);
+      buildSidebar();
+    }},
+      el("span", {}, group.group)
+    );
+    g.appendChild(btn);
+
+    const sub = el("div", {class:"sub", style: isOpen ? "" : "display:none"});
+    group.items.forEach(([path,label]) => {
+      const a = el("a", {href:`#${path}`, onclick:(e)=>{
+        // allow hash nav
+      }}, label);
+      if (location.hash.replace("#","") === path) a.classList.add("active");
+      sub.appendChild(a);
+    });
+    g.appendChild(sub);
+    ul.appendChild(g);
+  });
+
+  nav.appendChild(ul);
+}
+
+function renderBreadcrumb(route){
+  const bc = $(".breadcrumb");
+  bc.innerHTML = route.breadcrumb.map((b,i,arr)=>{
+    if (i < arr.length-1) return `<a href="#">${b}</a> &rsaquo; `;
+    return `<span>${b}</span>`;
+  }).join("");
+}
+
+function render(route){
+  renderBreadcrumb(route);
+  const main = $("main.content");
+  main.innerHTML = "";
+  const card = el("div", {class:"card route"});
+  card.appendChild(el("h1", {}, route.title));
+  const meta = el("div", {class:"meta"}, el("small",{class:"muted"}, `Ruta: ${route.path} · Nivel ${route.level}`));
+  card.appendChild(meta);
+
+  // Specific route renderers
+  const type = route.type;
+  const handlers = {
+    "home": () => card.appendChild(el("p",{}, "Bienvenido/a. Elegí una sección en el menú para comenzar.")),
+    "page": () => card.appendChild(el("p",{}, "Página informativa (simulada).")),
+    "form_denuncias": renderDenuncias,
+    "form_alta_empleador": renderAltaEmpleador,
+    "form_alta_impuesto": renderAltaImpuesto,
+    "action_constancia": renderConstancia,
+    "form_pv": renderABMPV,
+    "form_emitir": renderEmitir,
+    "form_vep": renderVEP,
+    "form_pd_nueva": renderPDNueva,
+    "form_turno": renderTurnos,
+    "form_cuit": renderConstCUIT,
+    "form_constatar": renderConstatar
+  };
+  if (handlers[type]) handlers[type](card);
+  main.appendChild(card);
+  highlightActive();
+}
+
+function highlightActive(){
+  $$(".menu .sub a").forEach(a => {
+    a.classList.toggle("active", a.getAttribute("href") === location.hash);
+  });
+}
+
+function router(){
+  const h = location.hash || "#/";
+  const path = h.slice(1);
+  const match = ROUTES.find(r => r.path === path) || ROUTES[0];
+  render(match);
+  history.replaceState({}, "", h);
+}
+
+window.addEventListener("hashchange", router);
+
+// Search
+function setupSearch(){
+  const input = $("#q");
+  input.addEventListener("input", e => {
+    State.query = e.target.value.toLowerCase();
+    const results = ROUTES.filter(r => r.title.toLowerCase().includes(State.query) || r.path.toLowerCase().includes(State.query));
+    const list = $("#search-results");
+    list.innerHTML = "";
+    if (!State.query) return;
+    results.slice(0,8).forEach(r => {
+      const li = el("div", {}, 
+        el("a", {href:"#"+r.path}, `${r.title} (${r.path})`)
+      );
+      list.appendChild(li);
+    });
+  });
+}
+
+// ---- Route components ----
+
+function renderDenuncias(root){
+  root.appendChild(el("p",{}, "Denunciá incumplimientos tributarios o previsionales. Esta es una simulación educativa."));
+  const f = el("form",{class:"form", onsubmit:(e)=>{
+    e.preventDefault();
+    $("#den-ok").classList.remove("hidden");
+  }});
+  f.appendChild(el("label",{}, "Tipo de denuncia"));
+  f.appendChild(el("select",{id:"den-tipo", required:true, html:`
+    <option value="">Seleccione…</option>
+    <option>Emisión de comprobantes apócrifos</option>
+    <option>Evasión/No facturación</option>
+    <option>Empleo no registrado</option>
+  `}));
+  f.appendChild(el("label",{}, "Descripción"));
+  f.appendChild(el("textarea",{id:"den-desc", required:true, rows:4}));
+  f.appendChild(el("label",{}, "Adjunto (opcional)"));
+  f.appendChild(el("input",{type:"file", accept:".pdf,.jpg,.png"}));
+  f.appendChild(el("button",{class:"primary", type:"submit"},"Enviar denuncia"));
+  root.appendChild(f);
+  root.appendChild(el("div",{id:"den-ok", class:"alert ok hidden"}, "Denuncia enviada. Nro de seguimiento: DEMO-00123."));
+}
+
+function renderAltaEmpleador(root){
+  root.appendChild(el("p",{}, "Alta de empleador de casas particulares (simulado)."));
+  const f = el("form",{class:"form", onsubmit:(e)=>{
+    e.preventDefault();
+    $("#altaemp-ok").classList.remove("hidden");
+  }});
+  f.appendChild(el("label",{}, "CUIL empleador"));
+  f.appendChild(el("input",{required:true, pattern:"\\d{11}", placeholder:"11 dígitos"}));
+  f.appendChild(el("label",{}, "Domicilio"));
+  f.appendChild(el("input",{required:true, placeholder:"Calle y nro"}));
+  f.appendChild(el("button",{class:"primary", type:"submit"},"Dar de alta"));
+  root.appendChild(f);
+  root.appendChild(el("div",{id:"altaemp-ok", class:"alert ok hidden"},"Alta registrada (simulada)."));
+}
+
+function renderAltaImpuesto(root){
+  root.appendChild(el("p",{}, "Alta de impuesto (Formulario 420/T simulado)."));
+  const f = el("form",{class:"form", onsubmit:(e)=>{
+    e.preventDefault();
+    $("#altaimp-ok").classList.remove("hidden");
+  }});
+  f.appendChild(el("label",{}, "Impuesto"));
+  f.appendChild(el("select",{required:true, html:`
+    <option value="">Seleccione…</option>
+    <option>Monotributo</option>
+    <option>IVA</option>
+    <option>Ganancias</option>
+  `}));
+  f.appendChild(el("label",{}, "Fecha de inicio"));
+  f.appendChild(el("input",{type:"date", required:true}));
+  f.appendChild(el("button",{class:"primary", type:"submit"},"Confirmar alta"));
+  root.appendChild(f);
+  root.appendChild(el("div",{id:"altaimp-ok", class:"alert ok hidden"},"Alta de impuesto registrada. Se generó el F.420/T (simulado)."));
+}
+
+function renderConstancia(root){
+  root.appendChild(el("p",{}, "Emití la constancia de inscripción (simulada)."));
+  const btn = el("button",{class:"primary", onclick:()=>{
+    const a = document.createElement("a");
+    const blob = new Blob([`Constancia de Inscripción (SIMULADOR)\nCUIT: 20-12345678-3\nFecha: ${new Date().toLocaleDateString()}`], {type:"text/plain"});
+    a.href = URL.createObjectURL(blob);
+    a.download = "constancia_inscripcion_SIMULADOR.txt";
+    a.click();
+  }},"Descargar constancia (texto)");
+
+  root.appendChild(btn);
+  root.appendChild(el("p",{}, el("small",{class:"muted"},"* En el simulador generamos un TXT simple a modo de comprobante.")));
+}
+
+function renderABMPV(root){
+  root.appendChild(el("p",{},"Habilitá un Punto de Venta para Comprobantes en Línea."));
+  const f = el("form",{class:"form", onsubmit:(e)=>{
+    e.preventDefault();
+    $("#pv-ok").classList.remove("hidden");
+  }});
+  f.appendChild(el("label",{}, "Nombre de fantasía"));
+  f.appendChild(el("input",{placeholder:"Ej. Casa Central"}));
+  f.appendChild(el("label",{}, "Sistema de facturación"));
+  f.appendChild(el("select",{required:true, html:`
+    <option value="">Seleccione…</option>
+    <option>Comprobantes en Línea</option>
+    <option>Controlador Fiscal</option>
+  `}));
+  f.appendChild(el("label",{}, "Nº Punto de Venta"));
+  f.appendChild(el("input",{required:true, value:"0001", pattern:"\\d{4}"}));
+  f.appendChild(el("button",{class:"primary", type:"submit"},"Habilitar P.V."));
+  root.appendChild(f);
+  root.appendChild(el("div",{id:"pv-ok", class:"alert ok hidden"},"Punto de Venta habilitado (simulado)."));
+}
+
+function renderEmitir(root){
+  root.appendChild(el("p",{}, "Emisión de comprobante (Factura C – simulada)."));
+  const f = el("form",{class:"form", onsubmit:(e)=>{
+    e.preventDefault();
+    const total = parseFloat($("#it-precio").value||"0") * parseFloat($("#it-cant").value||"1");
+    const nro = (State.facturas.length+1).toString().padStart(8,"0");
+    State.facturas.push({nro, total});
+    $("#fc-ok").textContent = `Factura N° 0001-${nro} generada. Total $${total.toFixed(2)}. CAE 61234567890123.`;
+    $("#fc-ok").classList.remove("hidden");
+  }});
+  f.appendChild(el("label",{}, "Punto de Venta"));
+  f.appendChild(el("select",{required:true, html:`<option>0001</option><option>0002</option>`}));
+  f.appendChild(el("label",{}, "Receptor"));
+  f.appendChild(el("input",{placeholder:"Consumidor Final o CUIT"}));
+  f.appendChild(el("label",{}, "Ítem – Descripción"));
+  f.appendChild(el("input",{id:"it-desc", required:true, value:"Servicio de consultoría"}));
+  f.appendChild(el("label",{}, "Cantidad"));
+  f.appendChild(el("input",{id:"it-cant", type:"number", required:true, value:"1"}));
+  f.appendChild(el("label",{}, "Precio unitario ($)"));
+  f.appendChild(el("input",{id:"it-precio", type:"number", required:true, value:"10000"}));
+  f.appendChild(el("button",{class:"primary", type:"submit"},"Confirmar y emitir"));
+  root.appendChild(f);
+  root.appendChild(el("div",{id:"fc-ok", class:"alert ok hidden"},""));
+}
+
+function renderVEP(root){
+  root.appendChild(el("p",{}, "Generá un VEP para pagar (simulado)."));
+  const f = el("form",{class:"form", onsubmit:(e)=>{
+    e.preventDefault();
+    $("#vep-ok").textContent = `VEP 051-${(Math.random()*1e8|0).toString().padStart(8,"0")} generado. Importe $${$("#imp").value}. Vence: 20/09/2025`;
+    $("#vep-ok").classList.remove("hidden");
+  }});
+  f.appendChild(el("label",{}, "Impuesto"));
+  f.appendChild(el("select",{required:true, html:`
+    <option value="">Seleccione…</option>
+    <option>Monotributo</option>
+    <option>IVA</option>
+    <option>Autónomos</option>
+  `}));
+  f.appendChild(el("label",{}, "Período (MM/AAAA)"));
+  f.appendChild(el("input",{placeholder:"09/2025", required:true, pattern:"\\d{2}/\\d{4}"}));
+  f.appendChild(el("label",{}, "Importe ($)"));
+  f.appendChild(el("input",{id:"imp", type:"number", required:true, value:"5730"}));
+  f.appendChild(el("button",{class:"primary", type:"submit"},"Generar VEP"));
+  root.appendChild(f);
+  root.appendChild(el("div",{id:"vep-ok", class:"alert ok hidden"},""));
+}
+
+function renderPDNueva(root){
+  root.appendChild(el("p",{}, "Enviá una Presentación Digital (simulada)."));
+  const f = el("form",{class:"form", onsubmit:(e)=>{
+    e.preventDefault();
+    State.pd.push({id: "PD-"+(State.pd.length+1).toString().padStart(4,"0"), asunto: $("#pd-asunto").value});
+    $("#pd-ok").textContent = `Presentación enviada. Nº ${State.pd.at(-1).id}.`;
+    $("#pd-ok").classList.remove("hidden");
+  }});
+  f.appendChild(el("label",{}, "Trámite"));
+  f.appendChild(el("select",{required:true, html:`
+    <option value="">Seleccione…</option>
+    <option>Multinota digital</option>
+    <option>Recursos/Apelaciones</option>
+    <option>Consultas</option>
+  `}));
+  f.appendChild(el("label",{}, "Asunto"));
+  f.appendChild(el("input",{id:"pd-asunto", required:true, placeholder:"Breve descripción"}));
+  f.appendChild(el("label",{}, "Adjuntos"));
+  f.appendChild(el("input",{type:"file", multiple:true}));
+  f.appendChild(el("button",{class:"primary", type:"submit"},"Presentar"));
+  root.appendChild(f);
+  root.appendChild(el("div",{id:"pd-ok", class:"alert ok hidden"},""));
+}
+
+function renderTurnos(root){
+  root.appendChild(el("p",{}, "Solicitá tu turno en dependencia (simulado)."));
+  const f = el("form",{class:"form", onsubmit:(e)=>{
+    e.preventDefault();
+    $("#turno-ok").textContent = `Turno generado. Código TR-${(Math.random()*1e6|0)}.`;
+    $("#turno-ok").classList.remove("hidden");
+  }});
+  f.appendChild(el("label",{}, "Trámite"));
+  f.appendChild(el("select",{required:true, html:`
+    <option>Monotributo – Adhesión</option>
+    <option>Clave fiscal – Blanqueo presencial</option>
+    <option>Fiscalizaciones – Descargo</option>
+  `}));
+  f.appendChild(el("label",{}, "Dependencia"));
+  f.appendChild(el("select",{required:true, html:`
+    <option>CABA – Hipólito Yrigoyen</option>
+    <option>La Plata – Calle 7</option>
+    <option>Córdoba – Colón</option>
+  `}));
+  f.appendChild(el("label",{}, "Fecha"));
+  f.appendChild(el("input",{type:"date", required:true}));
+  f.appendChild(el("label",{}, "Hora"));
+  f.appendChild(el("input",{type:"time", required:true}));
+  f.appendChild(el("button",{class:"primary", type:"submit"},"Confirmar turno"));
+  root.appendChild(f);
+  root.appendChild(el("div",{id:"turno-ok", class:"alert ok hidden"},""));
+}
+
+function renderConstCUIT(root){
+  root.appendChild(el("p",{}, "Emití una constancia de CUIT (pública, simulada)."));
+  const f = el("form",{class:"form", onsubmit:(e)=>{
+    e.preventDefault();
+    $("#cuit-ok").classList.remove("hidden");
+  }});
+  f.appendChild(el("label",{}, "DNI / CUIT"));
+  f.appendChild(el("input",{required:true, placeholder:"DNI (8 díg) o CUIT (11 díg)"}));
+  f.appendChild(el("label",{}, "Captcha (simulado)"));
+  f.appendChild(el("input",{required:true, placeholder:"AB12C3"}));
+  f.appendChild(el("button",{class:"primary", type:"submit"},"Generar constancia"));
+  root.appendChild(f);
+  root.appendChild(el("div",{id:"cuit-ok", class:"alert ok hidden"},"Constancia generada (simulada)."));
+}
+
+function renderConstatar(root){
+  root.appendChild(el("p",{}, "Constatá comprobantes electrónicos (simulado)."));
+  const f = el("form",{class:"form", onsubmit:(e)=>{
+    e.preventDefault();
+    $("#cons-ok").textContent = "Resultado: Comprobante VÁLIDO.";
+    $("#cons-ok").classList.remove("hidden");
+  }});
+  f.appendChild(el("label",{}, "CUIT Emisor"));
+  f.appendChild(el("input",{required:true, pattern:"\\d{11}"}));
+  f.appendChild(el("label",{}, "Tipo de Comprobante"));
+  f.appendChild(el("select",{required:true, html:`<option>Factura C</option><option>Recibo C</option>`}));
+  f.appendChild(el("label",{}, "Punto de Venta"));
+  f.appendChild(el("input",{required:true, pattern:"\\d{4}", value:"0001"}));
+  f.appendChild(el("label",{}, "Número"));
+  f.appendChild(el("input",{required:true, pattern:"\\d{8}", value:"00000001"}));
+  f.appendChild(el("button",{class:"primary", type:"submit"},"Constatar"));
+  root.appendChild(f);
+  root.appendChild(el("div",{id:"cons-ok", class:"alert ok hidden"},""));
+}
+
+// App init
+document.addEventListener("DOMContentLoaded", () => {
+  // Sidebar open defaults
+  MENU.slice(0,3).forEach(g => State.menuOpen.add(g.group));
+  buildSidebar();
+  setupSearch();
+  router();
+});
+
+  </script>
+</body>
+</html>
